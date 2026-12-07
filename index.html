@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ventura Advocacia | Dra. Priscila Ventura</title>
+<meta content="Dra. Priscila Ventura, advogada com atendimento jurídico exclusivamente online em todo o Brasil. Atuação estratégica, atendimento personalizado e sigilo profissional." name="description"/>
+<style>
+    :root {
+      --bg: #fbf8f3;
+      --bg-soft: #f4ede2;
+      --surface: #ffffff;
+      --surface-2: #fcfaf7;
+      --text: #3f3428;
+      --text-soft: #6d5d4a;
+      --gold: #ad7c2c;
+      --gold-dark: #8d6220;
+      --gold-light: #dbc28e;
+      --line: #e6d8be;
+      --shadow: 0 18px 40px rgba(96, 74, 40, 0.08);
+      --radius: 28px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(219,194,142,0.22), transparent 30%),
+        linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.88);
+      border-bottom: 1px solid rgba(173,124,44,0.15);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 20px;
+    }
+    .nav .identity {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--gold-dark); font-weight: 700; letter-spacing: .04em;
+    }
+    .nav .identity .mark {
+      width: 42px; height: 42px; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 10px 24px rgba(173,124,44,0.18);
+      border: 1px solid rgba(173,124,44,0.22);
+      background: #fff;
+    }
+    .nav .links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .nav .links a { color: var(--text-soft); font-size: 0.98rem; }
+    .nav .links a:hover { color: var(--gold-dark); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 999px; padding: 14px 24px; font-weight: 700;
+      transition: .25s ease; border: 1px solid transparent;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: white; box-shadow: 0 12px 26px rgba(173,124,44,.25); }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary { background: #fff; border-color: var(--line); color: var(--gold-dark); }
+
+    .brand-hero { padding: 36px 0 16px; }
+    .brand-strip {
+      background: linear-gradient(180deg, #fffdf9 0%, #f8f2e7 100%);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: clamp(22px, 4vw, 38px);
+      box-shadow: var(--shadow);
+    }
+    .brand-strip img {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .hero { padding: 18px 0 42px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 360px 1fr; gap: 38px; align-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(249,244,236,0.9) 100%);
+      border: 1px solid var(--line); border-radius: 36px; box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 42px);
+    }
+    .portrait-wrap { display:flex; justify-content:center; align-items:end; }
+    .portrait-card {
+      width: min(335px, 100%);
+      background: linear-gradient(180deg, #fffefc, #f6efe4);
+      border: 1px solid rgba(173,124,44,0.18);
+      border-radius: 28px;
+      box-shadow: 0 18px 36px rgba(96, 74, 40, 0.10);
+      padding: 16px 16px 0;
+      overflow: hidden;
+    }
+    .portrait-card img {
+      width: 100%;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .hero-copy .eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      color: var(--gold-dark); font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .18em;
+      margin-bottom: 16px;
+    }
+    .hero-copy h1 {
+      margin: 0 0 10px; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: .98; color: var(--text);
+    }
+    .hero-copy h1 span { color: var(--gold-dark); display:block; font-size: clamp(1.4rem, 3vw, 2rem); margin-top: 12px; }
+    .hero-copy .oab {
+      font-size: 1.05rem; color: var(--gold-dark); font-weight: 700; margin: 12px 0 18px;
+    }
+    .hero-copy p.lead {
+      margin: 0 0 22px; font-size: 1.08rem; line-height: 1.75; color: var(--text-soft); max-width: 700px;
+    }
+    .hero-actions { display:flex; flex-wrap:wrap; gap: 14px; margin-bottom: 26px; }
+    .hero-points {
+      display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    }
+    .point {
+      background: rgba(255,255,255,0.85); border: 1px solid var(--line); border-radius: 22px; padding: 18px 14px;
+      text-align: center;
+    }
+    .point .icon { font-size: 1.5rem; color: var(--gold-dark); margin-bottom: 8px; }
+    .point strong { display:block; font-size: 1rem; margin-bottom: 4px; }
+    .point span { color: var(--text-soft); font-size: .94rem; line-height: 1.4; }
+
+    section { padding: 34px 0; }
+    .section-title { text-align:center; margin-bottom: 22px; }
+    .section-title .eyebrow { color: var(--gold-dark); text-transform: uppercase; letter-spacing:.18em; font-size:.8rem; font-weight:700; }
+    .section-title h2 { margin: 10px 0 0; font-size: clamp(2rem, 3.4vw, 3rem); }
+
+    .about-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: stretch; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow); padding: clamp(24px, 3vw, 34px);
+    }
+    .about-grid .card p { color: var(--text-soft); line-height: 1.8; margin-bottom: 0; }
+    .mini-highlights { display:grid; gap: 16px; }
+    .mini-item { border:1px solid var(--line); border-radius:22px; padding:18px; background: var(--surface-2); }
+    .mini-item strong { display:block; color: var(--gold-dark); margin-bottom:8px; }
+    .mini-item p { margin:0; color: var(--text-soft); line-height:1.6; }
+
+    .areas-grid { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .area { background: #fff; border:1px solid var(--line); border-radius:26px; padding:24px 20px; box-shadow: var(--shadow); }
+    .area .icon { font-size:1.7rem; color: var(--gold-dark); margin-bottom: 12px; }
+    .area h3 { margin:0 0 10px; font-size: 1.25rem; }
+    .area p { margin:0; color: var(--text-soft); line-height:1.7; font-size: .98rem; }
+
+    .steps { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:16px; }
+    .step { background:#fff; border:1px solid var(--line); border-radius:26px; padding:24px 20px; box-shadow: var(--shadow); position:relative; }
+    .step .num { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:14px; }
+    .step h3 { margin:0 0 10px; font-size:1.12rem; }
+    .step p { margin:0; color: var(--text-soft); line-height:1.65; }
+
+    .faq-list { display:grid; gap: 16px; }
+    .faq-item { background:#fff; border:1px solid var(--line); border-radius:22px; padding:20px 22px; box-shadow: var(--shadow); }
+    .faq-item h3 { margin:0 0 10px; font-size:1.08rem; }
+    .faq-item p { margin:0; color: var(--text-soft); line-height:1.7; }
+
+    .cta-band { padding-bottom: 20px; }
+    .cta-box { background: linear-gradient(135deg, #f6efe2 0%, #fffdfa 100%); border:1px solid var(--line); border-radius: 34px; padding: 28px; box-shadow: var(--shadow); display:flex; align-items:center; justify-content:space-between; gap: 20px; }
+    .cta-box h2 { margin:0 0 10px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .cta-box p { margin:0; color: var(--text-soft); line-height:1.7; max-width: 680px; }
+
+    footer { padding: 26px 0 46px; }
+    .footer-box {
+      background:#fff; border:1px solid var(--line); border-radius:28px; box-shadow: var(--shadow); padding: 24px;
+      display:grid; grid-template-columns: 1.2fr .9fr .9fr; gap: 18px; align-items:start;
+    }
+    .footer-box h3 { margin:0 0 12px; color: var(--gold-dark); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-box p, .footer-box a { margin:0; color: var(--text-soft); line-height:1.75; }
+    .footer-note { text-align:center; color: var(--text-soft); font-size:.92rem; margin-top:16px; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .about-grid, .footer-box { grid-template-columns: 1fr; }
+      .hero-points, .areas-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta-box { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { min-height: 72px; align-items: center; }
+      .nav .identity span { display:none; }
+      .nav .links { gap: 14px; justify-content:flex-end; width:100%; }
+      .nav .links a { font-size: .92rem; }
+      .btn { padding: 13px 18px; width: 100%; }
+      .hero { padding-top: 8px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .portrait-card { width: min(245px, 100%); }
+      .hero-points, .areas-grid, .steps { grid-template-columns: 1fr; }
+      .brand-strip { border-radius: 24px; }
+      .hero-copy h1 { font-size: clamp(2rem, 10vw, 3rem); }
+      .footer-box { grid-template-columns: 1fr; }
+    }
+  
+/* Faixa principal com a marca original, sem distorção. */
+.brand-strip { padding: 0; overflow: hidden; background: #fff; }
+.brand-strip img { width: auto; max-width: 100%; height: clamp(190px, 28vw, 340px); margin: 0 auto; object-fit: contain; }
+@media (max-width: 760px) { .brand-strip img { height: auto; width: 100%; max-height: 290px; } .nav .identity span { display: inline; font-size: .85rem; } }
+
+/* Identidade institucional: azul-marinho, dourado e fundos claros. */
+:root {
+ --bg: #f4f6f9; --bg-soft: #e9eef4; --surface: #ffffff; --surface-2: #f6f8fb;
+ --text: #132a44; --text-soft: #46566a; --gold: #b99550; --gold-dark: #79591f;
+ --gold-light: #dfc995; --line: #dbe3ed; --shadow: 0 12px 32px rgba(15,35,60,.065);
+ --navy: #142b49; --navy-deep: #10233b; --navy-mid: #25486e;
+}
+body { background: #f4f6f9; }
+.topbar { background: var(--navy-deep); border-bottom: 2px solid var(--gold); }
+.nav { min-height: 68px; justify-content: center; }
+.nav .links { justify-content: center; }
+.nav .links a { color: #f5f7fb; font-weight: 500; padding: 9px 0; }
+.nav .links a:hover { color: var(--gold-light); }
+.brand-hero { padding-top: 26px; }
+.brand-strip { border-radius: 8px; border-color: var(--line); background: #fff; }
+.hero-grid { background: linear-gradient(135deg,#fff 0%,#edf2f8 100%); border-radius: 12px; grid-template-columns: 320px minmax(0,1fr); }
+.portrait-card { width: min(300px,100%); background: linear-gradient(180deg,#fff,#e1e8f0); border: 1px solid #d5deea; border-radius: 10px; box-shadow: none; }
+.hero-copy h1 { color: var(--navy-deep); line-height: 1.12; }
+.hero-copy .eyebrow, .hero-copy .oab { color: var(--navy-mid); }
+.btn { border-radius: 6px; }
+.btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 8px 18px rgba(20,43,73,.14); }
+.btn-primary:hover { background: var(--navy-mid); }
+.btn-secondary { border-color: #b99550; color: var(--navy); }
+.btn-secondary:hover { background: #f6f0e3; }
+.section-title h2 { color: var(--navy-deep); }
+.section-title h2::after { content: ''; display:block; width:48px; height:2px; background:var(--gold); margin: 15px auto 0; }
+.card, .area, .step, .faq-item, .mini-item, .point, .footer-box { border-radius: 10px; }
+.card, .area, .step { border-top: 2px solid var(--gold); }
+.area h3, .mini-item strong, .point strong { color: var(--navy); }
+.area .icon, .point .icon { color: var(--gold-dark); }
+.step .num { background: var(--navy); color: #fff; border: 1px solid var(--gold); }
+#sobre { background: #fff; }
+#atuacao { background: #f0f4f8; }
+.cta-box { background: linear-gradient(135deg,#e7eef6,#fff); border-radius:12px; border-left:4px solid var(--navy); }
+footer { background: #e7edf4; border-top: 1px solid #cbd6e3; }
+.footer-box { box-shadow:none; }
+.footer-box h3 { color: var(--navy); }
+@media(max-width:1024px) { .hero-grid { grid-template-columns: 1fr; } }
+@media(max-width:760px) { .nav .links { justify-content:center; gap: 10px 18px; } .nav .links a { font-size:.86rem; } .portrait-card { width:min(245px,100%); } }
+
+
+@media (min-width: 1025px) { .footer-box { grid-template-columns: 1fr 1fr; } }
+#contato, #sobre { scroll-margin-top: 100px; }
+
+.footer-socials { display:flex; flex-wrap:wrap; gap:12px; }
+.footer-socials a { display:inline-flex; align-items:center; gap:8px; border:1px solid #B99550; border-radius:7px; padding:9px 15px; text-decoration:none; font-weight:600; transition:background .2s, color .2s; }
+.footer-socials a:hover, .footer-socials a:focus-visible { background:#B99550; color:#10233B; }
+
+/* Faixa institucional: imagem integral, largura uniforme e proporção original */
+.brand-hero { padding: 0 0 16px; }
+.brand-hero > .container { width: 100%; max-width: none; margin: 0; padding: 0; }
+.brand-hero .brand-strip { width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; background: #fff; }
+.brand-hero .brand-strip img { display: block; width: 100%; max-width: 100%; height: auto; max-height: none; margin: 0 auto; object-fit: contain; }
+@media (max-width: 760px) { .brand-hero { padding: 0 0 10px; } }
+
+/* Novos recursos */
+#empresas,#artigos,#atuacao,#como-funciona {scroll-margin-top:100px}
+.enterprise {background:linear-gradient(120deg,#10233b,#25486e);color:white;padding:clamp(25px,4vw,50px);border-radius:10px;border-top:3px solid #b99550;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.enterprise h2 {font-size:clamp(1.7rem,3vw,2.6rem);margin:8px 0 16px;color:white}.enterprise p {line-height:1.7;color:#e9eef4}.enterprise ul {list-style:none;margin:0;padding:0;align-self:center}.enterprise li {padding:12px 0;border-bottom:1px solid #ffffff24;line-height:1.5}.enterprise li::before {content:'✓';color:#dfc995;margin-right:12px}.enterprise .eyebrow {color:#dfc995;letter-spacing:.12em;font-size:.8rem}
+.article-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.article-card {background:white;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:10px;padding:24px;box-shadow:var(--shadow)}.article-card small {color:var(--gold-dark);font-weight:700}.article-card h3 {font-size:1.35rem;line-height:1.35;margin:12px 0;color:var(--navy)}.article-card p {font-size:.96rem;color:var(--text-soft);line-height:1.7}.article-card summary {color:var(--navy);cursor:pointer;font-weight:700;padding:10px 0}.article-card details[open] summary {border-bottom:1px solid var(--line)}.article-card:focus-within {outline:2px solid var(--gold)}
+.wa-float {position:fixed;bottom:22px;right:22px;z-index:1000;width:56px;height:56px;border-radius:50%;background:#128c50;color:white;display:grid;place-items:center;box-shadow:0 6px 20px #0003;transition:transform .2s}.wa-float:hover {transform:translateY(-3px)}.wa-float:focus-visible {outline:3px solid #b99550;outline-offset:3px}.area,.step,.article-card {transition:transform .2s,box-shadow .2s}.area:hover,.step:hover,.article-card:hover {transform:translateY(-3px);box-shadow:0 14px 30px #10233b18}footer {padding-bottom:80px}
+@media(max-width:800px){.enterprise,.article-grid{grid-template-columns:1fr}.wa-float{width:52px;height:52px;right:15px;bottom:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#solicitar-contato { padding: 36px 0; }
+.case-form { max-width: 760px; margin: 0 auto; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.case-form h2 { margin-top: 0; }
+.case-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.case-field { display: grid; gap: 6px; font-weight: 600; }
+.case-field--full { grid-column: 1 / -1; }
+.case-field input, .case-field textarea { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); font: inherit; }
+.case-field textarea { resize: vertical; }
+.case-form button { cursor: pointer; }
+@media (max-width: 600px) { .case-fields { grid-template-columns: 1fr; } }
+</style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+</head>
+<body>
+<header class="topbar">
+<div class="container nav">
+<nav aria-label="Menu principal" class="links">
+<a href="#atuacao">Áreas de Atuação</a>
+<a href="#empresas">Empresas</a>
+
+        <a href="#artigos">Artigos</a>
+        <a href="#como-funciona">Como funciona</a>
+<a href="#sobre">Sobre</a>
+<a href="#contato">Contato</a>
+</nav>
+</div>
+</header>
+<main id="inicio">
+<section class="brand-hero">
+<div class="container">
+<div class="brand-strip">
+<img alt="Ventura Advocacia" width="2048" height="758" src="https://raw.githubusercontent.com/agendalubianniaraujo-stack/ventura-imagens/main/logo-ventura.jpg"/>
+</div>
+</div>
+</section>
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+<div class="portrait-wrap">
+<div class="portrait-card">
+<img alt="Dra. Priscila Ventura" src="https://raw.githubusercontent.com/agendalubianniaraujo-stack/ventura-imagens/main/foto-priscila-ventura.webp"/>
+</div>
+</div>
+<div class="hero-copy">
+<div class="eyebrow">Atendimento exclusivamente online em todo o Brasil</div>
+<h1 class="serif">Dra. Priscila Ventura</h1>
+<div class="oab">OAB/RJ nº 139.713</div>
+<p class="lead">Orientação, consultoria, assessoria e representação jurídica para pessoas físicas e empresas, com atenção às particularidades de cada caso.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="https://wa.me/message/QTMLFYGU3LYYK1" rel="noopener noreferrer" target="_blank">Falar no WhatsApp</a>
+</div>
+<div class="hero-points">
+<div class="point"><div class="icon">⚖</div><strong>Atendimento personalizado</strong><span>Análise individualizada de cada caso.</span></div>
+<div class="point"><div class="icon">💻</div><strong>Praticidade</strong><span>Sem necessidade de deslocamento.</span></div>
+<div class="point"><div class="icon">✓</div><strong>Clareza</strong><span>Orientação sobre as etapas do caso.</span></div>
+<div class="point"><div class="icon">🔒</div><strong>Sigilo profissional</strong><span>Segurança, ética e discrição no atendimento.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="atuacao">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Áreas de atuação</div>
+<h2 class="serif">Como podemos ajudar você</h2>
+</div>
+<div class="areas-grid">
+<article class="area"><div class="icon">⚒</div><h3 class="serif">Direito Trabalhista</h3><p>Rescisão indireta, verbas rescisórias, horas extras, estabilidade, acidente de trabalho e doença ocupacional.</p><p><strong>Direitos das empregadas domésticas</strong> — registro em carteira, jornada, horas extras e verbas rescisórias.</p><p><strong>Direitos dos caminhoneiros</strong> — jornada de motoristas profissionais, horas extras, intervalos e períodos de descanso.</p></article>
+<article class="area"><div class="icon">🛡</div><h3 class="serif">Direito Previdenciário</h3><p>Aposentadorias, benefícios por incapacidade, BPC/LOAS, pensão por morte e revisão de benefícios.</p><p><strong>Aposentadoria rural</strong> — análise de documentos, comprovação da atividade rural e pedidos perante o INSS.</p></article>
+<article class="area"><div class="icon">📜</div><h3 class="serif">Direito Civil</h3><p>Responsabilidade civil, obrigações, indenizações, cobranças indevidas e conflitos patrimoniais.</p><p><strong>Erro médico</strong> — análise de prontuários e atuação em casos de possível falha no atendimento médico ou hospitalar.</p></article>
+<article class="area"><div class="icon">🛒</div><h3 class="serif">Direito do Consumidor</h3><p>Problemas com fornecedores, serviços defeituosos, cobranças abusivas e relações de consumo.</p></article>
+<article class="area"><div class="icon">🏦</div><h3 class="serif">Direito Bancário</h3><p>Fraudes bancárias, golpes do PIX, empréstimos consignados indevidos e revisão contratual.</p></article>
+<article class="area"><div class="icon">🖊</div><h3 class="serif">Direito Contratual</h3><p>Análise, elaboração, revisão, interpretação e rescisão de contratos civis.</p></article>
+
+<article class="area"><div class="icon">🏢</div><h3 class="serif">Direito Empresarial</h3><p>Consultoria preventiva, apoio jurídico estratégico e assessoria para empresas e empreendedores.</p></article>
+<article class="area"><div class="icon">🏛</div><h3 class="serif">Direito Administrativo</h3><p>Demandas administrativas, orientações perante órgãos públicos e defesa de direitos perante a administração.</p></article>
+<article class="area"><div class="icon">💰</div><h3 class="serif">Direito Tributário</h3><p>Análise de cobranças, questões tributárias e orientação jurídica em matéria fiscal.</p></article>
+</div>
+</div>
+</section>
+
+<section id="empresas"><div class="container"><div class="enterprise"><div><div class="eyebrow">SOLUÇÕES JURÍDICAS EMPRESARIAIS</div><h2 class="serif">Assessoria jurídica para empresas</h2><p>Consultoria preventiva para identificar riscos jurídicos, orientar decisões e fortalecer a segurança das relações empresariais, de acordo com as necessidades de cada negócio.</p></div><ul><li>Elaboração e revisão de contratos</li><li>Prevenção de passivos trabalhistas</li><li>Orientação jurídica para empregadores</li><li>Análise de riscos contratuais</li><li>Assessoria nas relações de consumo</li><li>Consultoria jurídica empresarial</li></ul></div></div></section>
+
+<section id="como-funciona">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Como funciona</div>
+<h2 class="serif">Do primeiro contato ao acompanhamento do caso</h2>
+</div>
+<div class="steps">
+<article class="step"><div class="num">01</div><h3>Primeiro contato</h3><p>Você entra em contato pelo WhatsApp ou por e-mail e apresenta sua demanda.</p></article>
+<article class="step"><div class="num">02</div><h3>Análise inicial</h3><p>São solicitados os documentos necessários para compreender o caso e orientar com segurança.</p></article>
+<article class="step"><div class="num">03</div><h3>Definição da estratégia</h3><p>Após a avaliação, são indicadas as medidas jurídicas cabíveis, administrativas ou judiciais.</p></article>
+<article class="step"><div class="num">04</div><h3>Acompanhamento</h3><p>O atendimento segue com transparência, informação clara e atualização sobre cada etapa do caso.</p></article>
+</div>
+</div>
+</section>
+<section>
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Dúvidas frequentes</div>
+<h2 class="serif">Informações importantes sobre o atendimento</h2>
+</div>
+<div class="faq-list">
+<article class="faq-item"><h3>O atendimento é presencial?</h3><p>Não. As consultas são realizadas por meio digital, utilizando celular ou computador.</p></article>
+<article class="faq-item"><h3>Como funciona a consulta jurídica?</h3><p>Na consulta, a demanda é analisada de forma individualizada, com orientação jurídica, esclarecimento de dúvidas e definição dos caminhos possíveis para o caso.</p></article>
+<article class="faq-item"><h3>Quais documentos preciso enviar?</h3><p>Os documentos variam conforme a situação apresentada. Após o primeiro contato, são informados os materiais necessários para a análise.</p></article>
+</div>
+</div>
+</section>
+
+<section id="artigos"><div class="container"><div class="section-title"><div class="eyebrow">INFORMAÇÃO JURÍDICA</div><h2 class="serif">Conheça seus direitos</h2></div><div class="article-grid"><article class="article-card"><small>Direito Trabalhista</small><h3 class="serif">Rescisão indireta: o que é?</h3><p>Conheça a possibilidade de encerramento do contrato diante de falta grave do empregador.</p><details><summary>Leia mais</summary><p>A rescisão indireta é uma forma de extinção do contrato de trabalho prevista no art. 483 da CLT. A avaliação depende das circunstâncias, da gravidade da conduta e das provas disponíveis. Antes de interromper o trabalho, é importante compreender as consequências jurídicas de cada medida.</p></details></article><article class="article-card"><small>Direito Previdenciário</small><h3 class="serif">Planejamento previdenciário</h3><p>Entenda a importância de conhecer seu histórico de contribuições antes de requerer um benefício.</p><details><summary>Leia mais</summary><p>O planejamento previdenciário envolve a análise do histórico contributivo, dos registros do CNIS e dos requisitos aplicáveis ao segurado. A conferência dos documentos pode ajudar a identificar divergências e orientar a escolha do momento adequado para requerer um benefício. As regras variam conforme o caso.</p></details></article><article class="article-card"><small>Direito do Consumidor</small><h3 class="serif">Cobranças indevidas de água e energia</h3><p>Saiba quais informações guardar quando houver divergência nas contas de consumo.</p><details><summary>Leia mais</summary><p>Guarde as faturas, comprovantes de pagamento, protocolos de atendimento e fotografias do medidor, quando disponíveis. Solicite esclarecimentos à prestadora do serviço e preserve os registros da contestação. A possibilidade de revisão da cobrança ou reparação depende das circunstâncias e da documentação.</p></details></article></div><p style="color:var(--text-soft);font-size:.85rem;text-align:center;margin-top:20px">Conteúdo informativo geral. Cada situação exige análise individualizada.</p></div></section>
+<section id="sobre">
+<div class="container">
+<div class="section-title">
+<h2 class="serif">Sobre a advogada</h2>
+</div>
+<div class="about-grid">
+<div class="card">
+<h3 class="serif" style="margin-top:0; font-size:2rem;">Dra. Priscila Ventura</h3>
+<p>A Dra. Priscila Ventura tem mais de 15 anos de atuação na área jurídica. Advogada inscrita na OAB/RJ sob o nº 139.713, atua com foco no atendimento jurídico online, estratégico e personalizado. A proposta do escritório é oferecer um suporte próximo, claro e responsável, com foco na compreensão da demanda, na definição dos melhores caminhos jurídicos e no acompanhamento de cada etapa com transparência.</p>
+</div>
+<div class="mini-highlights">
+
+<div class="mini-item"><strong>Estratégia e acompanhamento</strong><p>Cada caso é analisado com atenção para identificar a medida jurídica mais adequada.</p></div>
+<div class="mini-item"><strong>Ética e confiança</strong><p>Atendimento humanizado, linguagem clara e compromisso com o sigilo profissional.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="solicitar-contato" aria-labelledby="case-title">
+<div class="container">
+<div class="case-form">
+<h2 class="serif" id="case-title">Conte um pouco do seu caso</h2>
+<form id="case-form" method="dialog" aria-describedby="notice">
+<p id="notice">Preencha os dados e descreva brevemente o caso. O WhatsApp abrirá com a mensagem pronta para você revisar e enviar.</p>
+<div class="case-fields">
+<label class="case-field case-field--full">Nome completo<input name="nome" autocomplete="name" required maxlength="150"></label>
+<label class="case-field">Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" required maxlength="30"></label>
+<label class="case-field">E-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label class="case-field case-field--full">Conte um pouco do seu caso<textarea name="caso" rows="5" required maxlength="1200"></textarea></label>
+</div>
+<button class="btn btn-primary" type="submit">Enviar pelo WhatsApp</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="footer-box" id="contato">
+<div>
+<h3>Siga-nos nas redes sociais</h3>
+<div class="footer-socials">
+<a href="https://www.instagram.com/priscilaventuraadvogada/" target="_blank" rel="noopener noreferrer" aria-label="Siga-nos no Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>
+<a href="https://www.facebook.com/priscilaventuraadvogada" target="_blank" rel="noopener noreferrer" aria-label="Siga nossa página no Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-1 .4-1.5 1.6-1.5H18V3.8c-.8-.2-1.7-.3-2.7-.3C12.5 3.5 11 5.2 11 8v2H8v3h3v8z"/></svg> Facebook</a>
+</div>
+</div>
+<div>
+<h3>Contato</h3>
+<p><a href="https://wa.me/message/QTMLFYGU3LYYK1" rel="noopener noreferrer" target="_blank">WhatsApp: (24) 99999-5797</a><br/><a href="mailto:venturaadvogada@gmail.com">venturaadvogada@gmail.com</a></p>
+</div>
+
+</div>
+<div class="footer-note">© 2026 Ventura Advocacia · Todos os direitos reservados.</div>
+</div>
+</footer>
+<a class="wa-float" href="https://wa.me/message/QTMLFYGU3LYYK1" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.4-5A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.5c-1.6 1.8 1.5 6.9 5.3 8.1 1.5.5 3-.5 3.1-1.5l-2.6-1.5-1.1 1c-1.8-.9-2.9-2-3.5-3.5l.9-1.1L9 6.8Z"/></svg></a>
+<script>
+document.getElementById("case-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const message = [
+    "Olá, gostaria de atendimento jurídico.",
+    "",
+    "Nome completo: " + fields.get("nome").trim(),
+    "Telefone: " + fields.get("telefone").trim(),
+    "E-mail: " + fields.get("email").trim(),
+    "",
+    "Resumo do caso: " + fields.get("caso").trim()
+  ].join("\n");
+  const whatsapp = new URL("https://wa.me/5524999995797");
+  whatsapp.searchParams.set("text", message);
+  window.open(whatsapp.toString(), "_blank", "noopener,noreferrer");
+});
+</script>
+</body>
+</html>
